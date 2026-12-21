@@ -19,7 +19,7 @@ export HF_DATASETS_CACHE=${HF_DATASETS_CACHE:-$ROOT/datasets/hf}
 
 module --force purge
 module load python-pytorch/2.10
-mkdir -p "$(dirname "$VENV")" "$HF_DATASETS_CACHE" "$ROOT/expirements/fmtl-graph"
+mkdir -p "$(dirname "$VENV")" "$HF_DATASETS_CACHE" "$ROOT/expirements/fmtl-graph/slurm/runs"
 rm -rf "$VENV"
 python -m venv --system-site-packages "$VENV"
 . "$VENV/bin/activate"

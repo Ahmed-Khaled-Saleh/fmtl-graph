@@ -17,7 +17,7 @@ VENV=${VENV:-$PROJ/$USER/venvs/fmtl-graph}
 export HF_DATASETS_CACHE=${HF_DATASETS_CACHE:-$PROJ/datasets/hf}
 
 [ -d "$FEDAI" ] || git clone https://github.com/Ahmed-Khaled-Saleh/fedai.git "$FEDAI"
-mkdir -p "$(dirname "$VENV")" "$HF_DATASETS_CACHE" "$PROJ/expirements/fmtl-graph"
+mkdir -p "$(dirname "$VENV")" "$HF_DATASETS_CACHE" "$PROJ/expirements/fmtl-graph/slurm/runs"
 
 module purge
 module load Local-LAIF lumi-aif-singularity-bindings
