@@ -12,13 +12,14 @@ ROOT=/scratch/project_2009050
 CODE=${CODE:-$APPL/fmtl-graph}
 FEDAI=${FEDAI:-$APPL/fedai}
 VENV=${VENV:-$ROOT/$USER/venvs/fmtl-graph}
-export HF_HOME=${HF_HOME:-$ROOT/datasets/hf}
+# The datasets (Arrow cache) live in <root>/datasets/hf. HF_HOME (token, hub and model cache) is left as you set it.
+export HF_DATASETS_CACHE=${HF_DATASETS_CACHE:-$ROOT/datasets/hf}
 
 [ -d "$FEDAI" ] || git clone https://github.com/Ahmed-Khaled-Saleh/fedai.git "$FEDAI"
 
 module --force purge
 module load python-pytorch/2.10
-mkdir -p "$(dirname "$VENV")" "$HF_HOME" "$ROOT/expirements/fmtl-graph"
+mkdir -p "$(dirname "$VENV")" "$HF_DATASETS_CACHE" "$ROOT/expirements/fmtl-graph"
 rm -rf "$VENV"
 python -m venv --system-site-packages "$VENV"
 . "$VENV/bin/activate"

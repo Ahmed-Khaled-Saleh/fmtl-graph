@@ -13,14 +13,15 @@ CODE=${CODE:-$APPL/fmtl-graph}
 FEDAI=${FEDAI:-$APPL/fedai}
 SIF=${SIF:-$PROJ/$USER/containers/fmtl-graph-latest.sif}
 VENV=${VENV:-$PROJ/$USER/venvs/fmtl-graph}
-export HF_HOME=${HF_HOME:-$PROJ/datasets/hf}
+# The datasets (Arrow cache) live in <root>/datasets/hf. HF_HOME (token, hub and model cache) is left as you set it.
+export HF_DATASETS_CACHE=${HF_DATASETS_CACHE:-$PROJ/datasets/hf}
 
 [ -d "$FEDAI" ] || git clone https://github.com/Ahmed-Khaled-Saleh/fedai.git "$FEDAI"
-mkdir -p "$(dirname "$VENV")" "$HF_HOME" "$PROJ/expirements/fmtl-graph"
+mkdir -p "$(dirname "$VENV")" "$HF_DATASETS_CACHE" "$PROJ/expirements/fmtl-graph"
 
 module purge
 module load Local-LAIF lumi-aif-singularity-bindings
-singularity exec -B "$PROJ,$APPL" --env HF_HOME="$HF_HOME" "$SIF" bash -s "$CODE" "$FEDAI" "$VENV" <<'IN'
+singularity exec -B "$PROJ,$APPL" --env HF_DATASETS_CACHE="$HF_DATASETS_CACHE" "$SIF" bash -s "$CODE" "$FEDAI" "$VENV" <<'IN'
 set -euo pipefail
 CODE=$1 FEDAI=$2 VENV=$3
 # A venv created from /opt/venv's python with --system-site-packages would only see /usr's packages,

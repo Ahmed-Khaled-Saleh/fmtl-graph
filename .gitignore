@@ -6,3 +6,4 @@ check.o*
 check.e*
 build.o*
 build.e*
+__pycache__/

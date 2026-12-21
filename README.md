@@ -11,7 +11,7 @@ You can run the code and the baselines using the slurm job files in the `jobs` d
 The experiments run fedai, so the environment is fedai and its dependencies (read from fedai's `pyproject.toml`).
 fedai is cloned next to this repo and installed in editable mode: a `git pull` in fedai needs no reinstall.
 The four datasets (MNIST, Fashion-MNIST, CIFAR-10, CINIC-10, from the Hugging Face Hub) are downloaded once into
-`<root>/datasets/hf` (set `HF_HOME` to it in jobs; compute nodes have no internet).
+`<root>/datasets/hf` (`HF_DATASETS_CACHE`; your own `HF_HOME` is left as it is). Compute nodes have no internet.
 
 | | Roihu (`project_2009050`) | Lumi (`project_462001387`) |
 |---|---|---|

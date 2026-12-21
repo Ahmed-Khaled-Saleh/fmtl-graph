@@ -1,7 +1,7 @@
-"""Downloads the Hugging Face datasets used in the paper into $HF_HOME (run on a login node: compute nodes have no
-internet). fedai's data module (flwr_datasets) then reads them from that cache.
+"""Downloads the Hugging Face datasets used in the paper into $HF_DATASETS_CACHE. Run once, on a login node; the jobs
+then read them from that cache in offline mode (fedai's data module, through flwr_datasets).
 
-    HF_HOME=<root>/datasets/hf python prefetch_datasets.py
+    HF_DATASETS_CACHE=<root>/datasets/hf python prefetch_datasets.py
 """
 from datasets import load_dataset
 

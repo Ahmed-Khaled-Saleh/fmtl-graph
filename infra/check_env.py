@@ -3,7 +3,7 @@ dependencies, are the datasets in the Hugging Face cache, does wandb work? Print
 anything failed."""
 import os, sys, traceback
 
-# Compute nodes have no internet: the datasets must already be in $HF_HOME (prefetch_datasets.py)
+# As the experiment jobs: datasets from the cache only, so they must already be in $HF_DATASETS_CACHE (prefetch_datasets.py)
 os.environ.setdefault('HF_DATASETS_OFFLINE', '1')
 os.environ.setdefault('HF_HUB_OFFLINE', '1')
 
@@ -54,7 +54,7 @@ def wandb_offline():
 
 check('torch on the GPU', gpu)
 check('fedai and its dependencies', imports)
-check(f'datasets in the cache ({os.environ.get("HF_HOME")})', datasets)
+check(f'datasets in the cache ({os.environ.get("HF_DATASETS_CACHE")})', datasets)
 check('wandb (offline)', wandb_offline)
 print()
 if failed:

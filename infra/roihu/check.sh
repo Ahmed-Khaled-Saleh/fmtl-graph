@@ -16,7 +16,8 @@ set -euo pipefail
 ROOT=/scratch/project_2009050
 CODE=${CODE:-/projappl/project_2009050/fmtl-graph}
 VENV=${VENV:-$ROOT/$USER/venvs/fmtl-graph}
-export HF_HOME=${HF_HOME:-$ROOT/datasets/hf}
+# The datasets (Arrow cache) live in <root>/datasets/hf. HF_HOME (token, hub and model cache) is left as you set it.
+export HF_DATASETS_CACHE=${HF_DATASETS_CACHE:-$ROOT/datasets/hf}
 module --force purge
 module load python-pytorch/2.10
 srun "$VENV/bin/python" "$CODE/infra/check_env.py"
