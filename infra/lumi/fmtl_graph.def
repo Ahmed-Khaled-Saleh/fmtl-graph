@@ -1,0 +1,42 @@
+Bootstrap: localimage
+From: {{ BASE_SIF }}
+
+# fedai's dependencies on top of the LUMI AI Factory image (Ubuntu 24.04, ROCm, PyTorch in /opt/venv).
+# fedai itself is NOT baked in: setup_dev.sh installs it editable from its clone in /projappl, so a `git pull`
+# there needs no rebuild. Rebuild only when fedai's pyproject.toml dependencies change.
+
+%arguments
+    BASE_SIF=/appl/local/laifs/containers/lumi-multitorch-latest.sif
+    FEDAI=/projappl/project_462001387/fedai
+    CODE=/projappl/project_462001387/fmtl-graph
+
+%files
+    {{ FEDAI }}/pyproject.toml /opt/fedai.pyproject.toml
+    {{ CODE }}/infra/requirements.py /opt/fedai-requirements.py
+
+%post
+    set -e
+    export DEBIAN_FRONTEND=noninteractive
+    # apt drops privileges to _apt, which fails under PRoot
+    APT="apt-get -o APT::Sandbox::User=root -y --no-install-recommends"
+    $APT update
+    $APT install git libgl1 libglib2.0-0t64
+    rm -rf /var/lib/apt/lists/*
+
+    . /opt/venv/bin/activate
+    export PIP_NO_CACHE_DIR=1 PIP_DISABLE_PIP_VERSION_CHECK=1
+    # Never let pip replace the LUMI-built ROCm torch stack (or the numpy it was built against)
+    pip list --format=freeze | grep -iE '^(torch|torchvision|torchaudio|triton|pytorch-triton-rocm|numpy)==' > /opt/lumi-constraints.txt
+    cat /opt/lumi-constraints.txt
+    export PIP_CONSTRAINT=/opt/lumi-constraints.txt
+
+    python /opt/fedai-requirements.py /opt/fedai.pyproject.toml > /opt/fedai-requirements.txt
+    cat /opt/fedai-requirements.txt
+    pip install -r /opt/fedai-requirements.txt
+
+    # Fail the build if torch was touched
+    python -c "import torch, torchvision; assert 'rocm' in torch.__version__, torch.__version__; print('torch', torch.__version__)"
+
+%environment
+    export MPLBACKEND=Agg
+    export PYTHONUNBUFFERED=1
