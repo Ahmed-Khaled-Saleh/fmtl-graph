@@ -44,3 +44,21 @@ sbatch infra/lumi/check.sh
 `WANDB_API_KEY` must be in the environment or in a `.env` file in the folder the run starts from.
 The 2026 reruns use fedai's own `main.py` and `jobs/roihu/` (this repo's `main.py` uses the pre-2026 fedai API).
 To run them with this venv: `VENV=/scratch/project_2009050/$USER/venvs/fmtl-graph sbatch ...`.
+
+## Head-swap pilot (`mains/head_swap_pilot.py`)
+
+Do shared feature anchors make classification heads interchangeable across clients, and does the benefit of another
+client's head depend on how related the clients are? SFMTL-Graph with one community and no head regularization,
+with the anchor loss (`--anchor 1`) and without it (`--anchor 0`, local training); then every client's test features
+are classified with every other client's head (`swap[k][l]`), and with a convex mix of all heads fitted on the
+client's training split. One job runs CIFAR-10 pathological, CIFAR-10 Dirichlet (0.3) and Rotated & Masked MNIST,
+each with and without the anchor loss, 20 clients, 30 rounds:
+
+```bash
+unset CODE
+cd /projappl/project_2009050/fmtl-graph && git pull      # Lumi: /projappl/project_462001387/fmtl-graph
+sbatch jobs/roihu/pilot/head_swap.sh                     # Lumi: sbatch jobs/lumi/pilot/head_swap.sh
+```
+
+Each run writes `results.json` (swap matrix, own and mixed accuracy, label sets, summary by relation, accuracy per
+round) and `heads_features.pt` to `<root>/expirements/fmtl-graph/<data>_<partitioner>/pilot-head-swap/<time>_job_<id>/anchor<0|1>/`.
